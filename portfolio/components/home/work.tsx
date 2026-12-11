@@ -28,7 +28,7 @@ const caseStudies: CaseStudyTileProps[] = [
   },
   {
     title: "Oshap",
-    line: "A design system that turns one restaurant colour into readable tokens across three apps.",
+    line: "A design system that turns one restaurant colour into readable tokens across four web apps.",
     href: "/work/oshap",
     cover: {
       kind: "video",
