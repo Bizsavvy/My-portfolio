@@ -7,12 +7,13 @@ import { CopyEmail } from "@/components/site/copy-email";
 /**
  * Sticky nav: photo and name, two links, the email pill and the theme toggle
  * (Figma reference notes; Docs/Design-System.md). A 44px control row with 17px above
- * and below. The bar is the page colour, translucent with a blur, so the email pill
- * (raised) is the element that stands out.
+ * and below. The bar is the page colour, nearly solid, so the email pill (raised) is the
+ * element that stands out. No blur: the bar sits over the playing loops as the page
+ * scrolls, and a blur there is redrawn on every frame, which makes scrolling stutter.
  */
 export function SiteNav() {
   return (
-    <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-background/95">
       <nav
         aria-label="Main"
         className="mx-auto flex max-w-[1280px] items-center justify-between gap-g17 px-g17 py-g17 md:px-g27 lg:px-g44"
@@ -55,7 +56,7 @@ export function SiteNav() {
         <div className="flex items-center gap-g6">
           {/* Dark only for now (Haye, 2026-11-15); the light theme and its toggle
               (components/site/theme-toggle.tsx) are kept for later. */}
-          <CopyEmail variant="secondary" compactOnMobile />
+          <CopyEmail variant="secondary" shortOnMobile />
         </div>
       </nav>
     </header>

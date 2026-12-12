@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/shadcn/badge";
-import { LoopVideo } from "@/components/site/loop-video";
+import { LoopVideo, PHONE_LOOP_COPIES } from "@/components/site/loop-video";
 import { cn } from "@/lib/utils";
 
 /** Where the screen sits inside the iPhone 16 Pro Max frame, desert titanium (measured from the PNG). */
@@ -90,7 +90,7 @@ export function CaseStudyTile({ title, line, href, outcome, cover, cta = "Read c
       {cover.kind === "video" ? (
         // The loop leaves even space round the phone; trimming 75px off each end of the 1800
         // keeps the caption close below it (Haye, 2026-11-15), and the phone is never cut.
-        <LoopVideo src={cover.src} poster={cover.poster} label={cover.label} className="aspect-[1080/1650] w-full" controlClassName="z-10" />
+        <LoopVideo src={cover.src} poster={cover.poster} label={cover.label} copies={PHONE_LOOP_COPIES} className="aspect-[1080/1650] w-full" controlClassName="z-10" />
       ) : cover.kind === "image" ? (
         <div className="px-g17 pt-g17">
           <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="(min-width: 1024px) 380px, 90vw" className="h-auto w-full rounded-md" />
