@@ -128,6 +128,16 @@ const columns: ReactNode[][] = [
       width={2880}
       height={1800}
     />,
+    // Jiya's live home page in dark mode, one full turn of its photo wheels (Haye, 2026-12-12).
+    <MotionTile
+      key="jiya-website"
+      title="Jiya website"
+      line="Guests scan a QR code and add their photos to the event's shared gallery. No app, no sign-up."
+      src="/assets/jiya/motion/jiya-hero_16x9_1920x1080.mp4"
+      poster="/assets/jiya/motion/jiya-hero_16x9_1920x1080_poster.webp"
+      label="Jiya's home page in dark mode: two wheels of wedding photos turn on either side of the headline Every photo from your event, in one place."
+      link={{ href: "https://jiya.binjobiz.com/", text: "Visit site" }}
+    />,
     <CaseStudyTile key="ui-to-json" {...uiToJson} />,
     WIDGET_TILE,
   ],
@@ -157,6 +167,15 @@ const columns: ReactNode[][] = [
     <CaseStudyTile key="nawnaw" {...nawnaw} />,
   ],
   [
+    // Jiya's guest flow on the demo wedding, from a local build with sample data. The camera
+    // is simulated (Haye, 2026-12-12). It tops this column so the first row shows two products.
+    <PhoneVideoCard
+      key="jiya-share"
+      label="Jiya · Share a memory"
+      src="/assets/jiya/motion/jiya-share-memory_3x5_1080x1800.mp4"
+      poster="/assets/jiya/motion/jiya-share-memory_3x5_1080x1800_poster.webp"
+      description="Sharing a photo at Sarah and Emmanuel's wedding in Jiya: the event page, Share a Memory, the camera, a caption from Tolu, sharing, Memory Shared, then the photo in the gallery. The camera is simulated."
+    />,
     <PhoneVideoCard
       key="onboarding"
       label="Shappay · Onboarding"
