@@ -84,8 +84,10 @@ const oshapScreen = (name: string) => `/assets/oshap/screens/${name}`;
 
 /**
  * Three masonry columns, after the Stephen Jude reference: every card stands alone, small
- * cards are landscape and tall cards hold one phone. Below lg the columns dissolve and the
- * cards flow into two columns, then one, in the order written here.
+ * cards are landscape and tall cards hold one phone. Below lg the columns dissolve. On phones
+ * the cards stack row by row, as desktop reads across: the first card of each column, then
+ * the second, and so on (Haye, 2026-12-12). From md to lg they flow into two columns in the
+ * order written here.
  */
 /**
  * The usability widget: its task card open over Shappay's Home, from the Shappay usability-test
@@ -220,11 +222,13 @@ export function Work() {
         </div>
 
         <TabsContent value="everything">
-          <div className="gap-g10 md:columns-2 lg:flex lg:items-start">
+          <div className="flex flex-col gap-g10 md:block md:columns-2 lg:flex lg:flex-row lg:items-start">
             {columns.map((column, i) => (
               <div key={i} className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-g10">
                 {column.map((cardNode, j) => (
-                  <div key={j} className="mb-g10 break-inside-avoid lg:mb-0">
+                  // `order` puts phones in row order. It changes nothing in md's columns, and in
+                  // lg's columns it keeps each column's own order.
+                  <div key={j} className="break-inside-avoid md:mb-g10 lg:mb-0" style={{ order: j * columns.length + i }}>
                     {cardNode}
                   </div>
                 ))}

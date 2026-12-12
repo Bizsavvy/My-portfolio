@@ -8,8 +8,12 @@ import { links } from "@/lib/links";
 type Props = {
   /** Secondary in the nav; primary where it's the one action in view (contact). */
   variant?: "default" | "secondary";
-  /** Show only the icon below the `sm` breakpoint (the nav on phones). */
-  compactOnMobile?: boolean;
+  /**
+   * Below the `sm` breakpoint (the nav on phones), say "Copy email" instead of the full
+   * address, so the button still says what it copies (Haye, 2026-12-12: the icon alone
+   * did not).
+   */
+  shortOnMobile?: boolean;
   className?: string;
 };
 
@@ -18,7 +22,7 @@ type Props = {
  * app, so this copies rather than opening mailto. The label confirms "Copied" for two
  * seconds and a live region announces it.
  */
-export function CopyEmail({ variant = "secondary", compactOnMobile = false, className }: Props) {
+export function CopyEmail({ variant = "secondary", shortOnMobile = false, className }: Props) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -47,13 +51,20 @@ export function CopyEmail({ variant = "secondary", compactOnMobile = false, clas
         type="button"
         variant={variant}
         onClick={copy}
-        className={`${compactOnMobile ? "max-sm:size-11 max-sm:px-0" : ""} ${className ?? ""}`}
-        aria-label={compactOnMobile ? `Copy email address, ${links.email}` : undefined}
+        className={className}
+        aria-label={shortOnMobile && !copied ? `Copy email address, ${links.email}` : undefined}
       >
         <Icon aria-hidden />
-        <span className={compactOnMobile ? "max-sm:sr-only" : undefined}>
-          {copied ? "Copied" : links.email}
-        </span>
+        {copied ? (
+          <span>Copied</span>
+        ) : shortOnMobile ? (
+          <>
+            <span className="sm:hidden">Copy email</span>
+            <span className="max-sm:hidden">{links.email}</span>
+          </>
+        ) : (
+          <span>{links.email}</span>
+        )}
       </Button>
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? "Email address copied" : ""}

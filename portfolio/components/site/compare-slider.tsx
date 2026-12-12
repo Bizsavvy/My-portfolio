@@ -24,8 +24,8 @@ type Props = {
   style?: CSSProperties;
 };
 
-/** Dark pill in both themes: it sits on screenshots, light or dark. */
-const pill = "pointer-events-none absolute top-g10 rounded-full bg-black/60 px-g10 py-g4 text-label text-white backdrop-blur-md";
+/** Dark pill in both themes: it sits on screenshots, light or dark. Solid, not blurred, to keep scrolling light. */
+const pill = "pointer-events-none absolute top-g10 rounded-full bg-black/70 px-g10 py-g4 text-label text-white";
 
 /** How far a pointer moves before a press counts as a drag rather than a tap. */
 const DRAG_SLOP = 4;
@@ -99,7 +99,7 @@ export function CompareSlider({ first, second, labels, label, onOpen, className,
 
       {/* Divider and handle, decorative; the range input below is the control. */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-float" style={{ left: `calc(${split}% - 1px)` }}>
-        <div className="absolute top-1/2 left-1/2 flex size-g44 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md">
+        <div className="absolute top-1/2 left-1/2 flex size-g44 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-black/70 text-white">
           <ChevronsLeftRight className="size-5" />
         </div>
       </div>

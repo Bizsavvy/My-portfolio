@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { LoopVideo } from "@/components/site/loop-video";
+import { LoopVideo, WIDE_LOOP_COPIES } from "@/components/site/loop-video";
 import { Lightbox } from "@/components/site/lightbox";
 import { cn } from "@/lib/utils";
 
@@ -21,9 +21,9 @@ export function MotionTile({ title, line, src, poster, label, link, focus = "cen
   return (
     <div className={cn("flex flex-col overflow-hidden rounded-lg bg-card text-card-foreground", className)}>
       <div className="relative">
-        <LoopVideo src={src} poster={poster} label={label} focus={focus} className="aspect-video w-full" controlClassName="z-10" />
+        <LoopVideo src={src} poster={poster} label={label} focus={focus} copies={WIDE_LOOP_COPIES} className="aspect-video w-full" controlClassName="z-10" />
         <Lightbox label={title} className="rounded-none">
-          <LoopVideo src={src} poster={poster} label={label} focus={focus} className="aspect-video w-[min(90vw,1400px,calc(82dvh*16/9))] overflow-hidden rounded-xl" />
+          <LoopVideo src={src} poster={poster} label={label} focus={focus} copies={WIDE_LOOP_COPIES} className="aspect-video w-[min(90vw,1400px,calc(82dvh*16/9))] overflow-hidden rounded-xl" />
         </Lightbox>
       </div>
       <div className="flex flex-col gap-g6 p-g17">

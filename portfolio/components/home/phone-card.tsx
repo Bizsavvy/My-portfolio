@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import type { Shot } from "@/components/site/before-after";
-import { LoopVideo } from "@/components/site/loop-video";
+import { LoopVideo, PHONE_LOOP_COPIES } from "@/components/site/loop-video";
 import { Lightbox } from "@/components/site/lightbox";
 import { PhoneShot } from "@/components/home/case-study-tile";
 import { cn } from "@/lib/utils";
@@ -9,10 +9,13 @@ import { cn } from "@/lib/utils";
 /** Every bento card stands alone: one thing, on the card surface, no border. */
 export const card = "relative overflow-hidden rounded-lg bg-card text-card-foreground";
 
-/** Names what a picture-only card shows, in its bottom-left corner. */
+/**
+ * Names what a picture-only card shows, in its bottom-left corner. A solid fill, not a blur:
+ * a blur over a playing video is redrawn on every frame, which makes scrolling stutter.
+ */
 export function CardLabel({ children }: { children: ReactNode }) {
   return (
-    <figcaption className="pointer-events-none absolute bottom-g10 left-g10 z-10 rounded-full bg-background/70 px-g10 py-g4 font-mono text-label text-muted-foreground uppercase backdrop-blur-md">
+    <figcaption className="pointer-events-none absolute bottom-g10 left-g10 z-10 rounded-full bg-background/90 px-g10 py-g4 font-mono text-label text-muted-foreground uppercase">
       {children}
     </figcaption>
   );
@@ -59,9 +62,9 @@ export function ScreenshotCard({ src, alt, label, width, height, className }: { 
 export function PhoneVideoCard({ src, poster, label, description, className }: { src: string; poster: string; label: string; description: string; className?: string }) {
   return (
     <figure className={cn(card, className)}>
-      <LoopVideo src={src} poster={poster} label={description} className="aspect-[3/5] w-full" controlClassName="z-10" />
+      <LoopVideo src={src} poster={poster} label={description} copies={PHONE_LOOP_COPIES} className="aspect-[3/5] w-full" controlClassName="z-10" />
       <Lightbox label={label}>
-        <LoopVideo src={src} poster={poster} label={description} className="aspect-[3/5] w-[min(84vw,calc(82dvh*3/5),576px)] shrink-0 overflow-hidden rounded-xl" />
+        <LoopVideo src={src} poster={poster} label={description} copies={PHONE_LOOP_COPIES} className="aspect-[3/5] w-[min(84vw,calc(82dvh*3/5),576px)] shrink-0 overflow-hidden rounded-xl" />
       </Lightbox>
       <CardLabel>{label}</CardLabel>
     </figure>
